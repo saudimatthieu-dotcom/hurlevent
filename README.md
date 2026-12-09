@@ -161,6 +161,6 @@ npm test
 
 **Backend** (e.g. Render): root directory `backend`, build command `npm install --include=dev && npm run build`, start command `npx prisma migrate deploy && npm start`. Environment: `DATABASE_URL` (a hosted PostgreSQL), `GOOGLE_BOOKS_API_KEY`, `GROQ_API_KEY` (the assistant), `FRONTEND_URL` (the site's address, so only it can call the API), `SANITY_PROJECT_ID` and `SANITY_DATASET` (the assistant's events and picks), `RESEND_API_KEY`, `RESERVATION_EMAIL_TO` and `RESERVATION_EMAIL_FROM` (the reservation email; optional), `NODE_ENV=production` (stops the assistant from logging what customers type).
 
-**Frontend** (e.g. Vercel): root directory `frontend`. Environment: `NEXT_PUBLIC_API_URL` (the backend's address), `SANITY_PROJECT_ID`, `SANITY_DATASET`, `NEXT_PUBLIC_STUDIO_URL` (the Studio's address, linked from `/admin`).
+**Frontend** (e.g. Netlify, which reads `netlify.toml`): base directory `frontend`. Environment: `NEXT_PUBLIC_API_URL` (the backend's address), `SANITY_PROJECT_ID`, `SANITY_DATASET`, `NEXT_PUBLIC_STUDIO_URL` (the Studio's address, linked from `/admin`).
 
 **Studio**: `npm run deploy` in `studio/` hosts it on `https://<name>.sanity.studio` (free). Invite the booksellers in sanity.io/manage → Members (Administrator: the Free plan has no Editor role).
