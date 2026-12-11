@@ -63,6 +63,7 @@ export const fr = {
     coverAlt: (title: string) => `Couverture de ${title}`,
     note: (text: string) => `« ${text} »`,
     reserve: "Réserver",
+    inStore: "En rayon",
   },
 
   reservation: {

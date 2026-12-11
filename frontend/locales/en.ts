@@ -64,6 +64,7 @@ export const en: Dictionary = {
     coverAlt: (title) => `Cover of ${title}`,
     note: (text) => `“${text}”`,
     reserve: "Reserve",
+    inStore: "In store",
   },
 
   reservation: {

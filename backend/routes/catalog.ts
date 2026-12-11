@@ -11,7 +11,12 @@ router.get("/", async (req, res) => {
   // Mongo: const books = await CatalogBook.find().sort({ category: 1, title: 1 });
   // An array, not an object: the order matters (category first, then title within each category)
   const books = await prisma.catalogBook.findMany({ orderBy: [{ category: "asc" }, { title: "asc" }] });
-  res.json({ result: true, books });
+
+  // One query for the whole catalogue, not one per book. null = not in the stock file at all
+  const stockItems = await prisma.stockItem.findMany({ where: { isbn: { in: books.map((book) => book.isbn) } } });
+  const stockByIsbn = new Map(stockItems.map((item) => [item.isbn, item.stock]));
+
+  res.json({ result: true, books: books.map((book) => ({ ...book, stock: stockByIsbn.get(book.isbn) ?? null })) });
 });
 
 router.post("/", requireAdmin, async (req, res) => {

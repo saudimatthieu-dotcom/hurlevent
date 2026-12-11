@@ -9,6 +9,7 @@ import adminsRouter from "./routes/admins";
 // Events and picks moved to Sanity (studio/): no more routes/events.ts and routes/picks.ts
 import catalogRouter from "./routes/catalog";
 import assistantRouter from "./routes/assistant"
+import stockRouter from "./routes/stock";
 
 const app = express();
 
@@ -32,6 +33,8 @@ app.post("/admins/signin", limiter(10, 15));
 app.post("/reservations", limiter(10, 15));
 app.post("/assistant", limiter(15, 15));
 app.get("/books/search", limiter(60, 1));
+// Called once a day by the GitHub Action (with its own retries): more than that is someone guessing the secret
+app.post("/stock/import", limiter(5, 15));
 
 app.get("/", (req, res) => {
   res.json({ result: true, message: "Hurlevent API" });
@@ -42,6 +45,7 @@ app.use("/reservations", reservationsRouter);
 app.use("/admins", adminsRouter);
 app.use("/catalog", catalogRouter);
 app.use("/assistant", assistantRouter);
+app.use("/stock", stockRouter);
 
 app.use((req, res) => {
   res.status(404).json({ result: false, error: "Route not found" });

@@ -7,6 +7,10 @@ export type Book = {
   // Mongo: note?: string;
   note?: string | null; // the bookseller's comment (optional)
   photoUrl?: string | null; // the bookseller's own photo of the book (coups de cœur, from Sanity)
+  // From the daily Medialog stock file. GET /catalog sends the quantity (null = not in the file),
+  // GET /books/search only says yes or no
+  stock?: number | null;
+  inStock?: boolean;
 };
 
 export type Pick = Book & {

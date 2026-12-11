@@ -49,6 +49,23 @@ model Reservation {
   updatedAt    DateTime          @updatedAt
 }
 
+// One line of the daily Medialog stock file. Kept apart from CatalogBook:
+// the catalogue is chosen by hand, the stock comes from the till software.
+model StockItem {
+  isbn      String   @id
+  stock     Int
+  price     Int      // in cents
+  updatedAt DateTime @updatedAt
+}
+
+// One row per import, so /admin can show when the stock was last updated
+model StockImport {
+  id         Int      @id @default(autoincrement())
+  fileDate   String   // the date from the header line, as written in the file
+  lineCount  Int
+  importedAt DateTime @default(now())
+}
+
 model Admin {
   id       Int    @id @default(autoincrement())
   email    String @unique

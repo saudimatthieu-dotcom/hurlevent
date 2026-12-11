@@ -1,4 +1,5 @@
 import { Router } from "express";
+import prisma from "../models/prisma";
 import type { Book } from "../types/Book";
 import type { GoogleBooksResponse, GoogleBooksVolume } from "../types/GoogleBooks";
 
@@ -43,7 +44,14 @@ router.get("/search", async (req, res) => {
   const data = (await response.json()) as GoogleBooksResponse;
   const books = (data.items ?? []).map(toBook).filter((book) => book !== null);
 
-  res.json({ result: true, books });
+  // Same principle as /catalog: one query for all the results
+  const inStore = await prisma.stockItem.findMany({
+    where: { isbn: { in: books.map((book) => book.isbn) }, stock: { gt: 0 } },
+    select: { isbn: true },
+  });
+  const inStoreIsbns = new Set(inStore.map((item) => item.isbn));
+
+  res.json({ result: true, books: books.map((book) => ({ ...book, inStock: inStoreIsbns.has(book.isbn) })) });
 });
 
 export default router;

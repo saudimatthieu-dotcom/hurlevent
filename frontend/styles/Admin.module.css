@@ -31,6 +31,14 @@
   color: var(--burgundy);
 }
 
+/* The stock import has stopped: must catch the eye without looking like a crash */
+.warning {
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--burgundy);
+  background: #fff;
+  color: var(--burgundy);
+}
+
 .primary,
 .secondary {
   padding: 0.5rem 1rem;

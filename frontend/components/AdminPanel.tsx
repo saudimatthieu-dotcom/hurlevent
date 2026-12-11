@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import AdminSignIn from "@/components/AdminSignIn";
 import AdminReservations from "@/components/AdminReservations";
 import AdminCatalog from "@/components/AdminCatalog";
+import AdminStockStatus from "@/components/AdminStockStatus";
 import styles from "@/styles/Admin.module.css";
 
 const TOKEN_KEY = "adminToken";
@@ -65,6 +66,8 @@ export default function AdminPanel() {
           ouvrir le Studio
         </a>
       </p>
+
+      <AdminStockStatus {...tabProps} />
 
       {tab === "reservations" && <AdminReservations {...tabProps} />}
       {tab === "catalog" && <AdminCatalog {...tabProps} />}

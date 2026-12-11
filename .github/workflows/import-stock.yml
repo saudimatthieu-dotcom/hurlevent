@@ -1,0 +1,23 @@
+name: Import stock
+on:
+  schedule:
+    # 05:00 UTC = 6 h in Paris in winter, 7 h in summer.
+    # À ajuster à l'heure de dépôt Tite-Live: the file must be on the FTP before this runs
+    - cron: "0 5 * * *"
+  # "Run workflow" button in the Actions tab, to import by hand
+  workflow_dispatch:
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    steps:
+      # The first call wakes the Render server up (it sleeps after 15 min): hence the long timeout and the retries
+      - name: Ask the API to import today's stock file
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          STOCK_IMPORT_SECRET: ${{ secrets.STOCK_IMPORT_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --max-time 180 --retry 3 --retry-delay 30 --retry-all-errors \
+            -X POST "$API_URL/stock/import" \
+            -H "x-import-secret: $STOCK_IMPORT_SECRET"
