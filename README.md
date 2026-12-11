@@ -1,6 +1,6 @@
 # Librairie Hurlevent
 
-![CI](https://github.com/saudimatthieu-dotcom/Hurlevent_library/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/saudimatthieu-dotcom/hurlevent/actions/workflows/ci.yml/badge.svg)
 
 Website for Hurlevent, an independent bookshop at 238 rue de Belleville, Paris 20e.
 
